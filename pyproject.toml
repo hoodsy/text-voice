@@ -1,0 +1,43 @@
+[project]
+name = "voice-summarizer"
+version = "0.1.0"
+description = "Voice-matched text summarizer"
+requires-python = ">=3.11"
+
+[tool.ruff]
+# Tabs with width=4
+indent-width = 4
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.format]
+# Use tabs instead of spaces
+indent-style = "tab"
+quote-style = "double"
+line-ending = "auto"
+
+[tool.ruff.lint]
+select = [
+	"E",   # pycodestyle errors
+	"W",   # pycodestyle warnings
+	"F",   # pyflakes
+	"I",   # isort
+	"B",   # flake8-bugbear
+	"C4",  # flake8-comprehensions
+	"UP",  # pyupgrade
+]
+ignore = [
+	"E501",  # line too long (handled by formatter)
+	"B008",  # do not perform function calls in argument defaults
+	"W191"
+]
+
+[tool.ruff.lint.isort]
+known-third-party = ["fastapi", "pydantic"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = "test_*.py"
+python_functions = "test_*"
+addopts = "-v --cov=app --cov-report=term-missing"
+asyncio_mode = "auto"
